@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
+//This using isn't used in this file: you can remove it
 using System.Runtime.Intrinsics.Arm;
 
 
@@ -9,6 +10,8 @@ namespace MyWebApi.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    //The assignment asks to split the code into four projects: the API, Entities, Services and Repositories
+    //The assignment asks to use AutoMapper for the mapping between entities and DTOs: receive IMapper in the constructor and call it here
     public class UsersController : ControllerBase
     {
         static string filePath = "Users.txt";
@@ -21,6 +24,7 @@ namespace MyWebApi.Controllers
 
         // GET api/<Users>/5
         [HttpGet("{id}")]
+        //The assignment asks controller actions to use DTOs (for example UserDto), not the plain model User
         public ActionResult<User> Get(int id)
         {
                
@@ -32,6 +36,7 @@ namespace MyWebApi.Controllers
                     {
                         User user = JsonSerializer.Deserialize<User>(currentUserInFile);
                         if (user.id == id)
+                            //A GET by id that finds the user returns 201 here: which result should a successful GET return?
                             return CreatedAtAction(nameof(Get), new { id = user.id },user);
                 }
             } 
@@ -41,6 +46,7 @@ namespace MyWebApi.Controllers
         
         // POST api/<Users>
         [HttpPost]
+        //Is the password's strength checked before the user is saved? Where is the password service that gives its score?
         public ActionResult<User> Post([FromBody] User user)
         {
             
@@ -77,6 +83,7 @@ namespace MyWebApi.Controllers
 
         // PUT api/<Users>/5
         [HttpPut("{id}")]
+        //The assignment asks PUT to return Ok(): change void to IActionResult and return Ok() at the end
         public void Put( [FromBody] User userToUpdate)
         {
             string textToReplace = string.Empty;

@@ -2,6 +2,7 @@
 
 namespace MyWebApi
 {
+    //In C#, types are written in PascalCase: Loguser (and the file should be named Loguser.cs)
     public class loguser
     {
         //[EmailAddress]
